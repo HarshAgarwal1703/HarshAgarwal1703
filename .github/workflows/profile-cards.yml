@@ -1,0 +1,32 @@
+name: Profile cards
+on:
+  schedule: [{cron: "0 0 * * *"}]
+  workflow_dispatch:
+  push:
+    paths: ["profile/**", "!profile/cards/**", ".github/workflows/profile-cards.yml"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm ci && node profile/render.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md profile/cards
+          git diff --cached --quiet || (git commit -m "Redraw cards" && git push)
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg?color_snake=#c4002f&color_dots=#ebedf0,#ffc1cc,#ff7a90,#ff3355,#b00020
+            dist/github-snake-dark.svg?color_snake=#ff1744&color_dots=#161b22,#4a0a14,#8e1024,#d5173a,#ff4d6d
+      - uses: crazy-max/ghaction-github-pages@v4
+        with: {target_branch: output, build_dir: dist}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
