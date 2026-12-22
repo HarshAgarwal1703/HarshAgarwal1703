@@ -13,7 +13,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
-      - run: npm ci && node profile/render.mjs
+      - run: npm ci && node profile/render.mjs && node profile/extra.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
@@ -24,8 +26,12 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg?color_snake=#c4002f&color_dots=#ebedf0,#ffc1cc,#ff7a90,#ff3355,#b00020
-            dist/github-snake-dark.svg?color_snake=#ff1744&color_dots=#161b22,#4a0a14,#8e1024,#d5173a,#ff4d6d
+            dist/github-snake.svg?color_snake=#d50032&color_dots=#ebedf0,#ffc1cc,#ff7a90,#ff1744,#9b0024
+            dist/github-snake-dark.svg?color_snake=#ff1744&color_dots=#161b22,#ffc1cc,#ff7a90,#ff1744,#b00020
+      - name: Fade the snake from light to dark red
+        run: |
+          sudo chown -R $USER dist
+          sed -i 's|</svg>|<style>.s.s0{fill:#ffc1cc!important}.s.s1{fill:#ff7a90!important}.s.s2{fill:#ff1744!important}.s.s3{fill:#b00020!important}</style></svg>|' dist/*.svg
       - uses: crazy-max/ghaction-github-pages@v4
         with: {target_branch: output, build_dir: dist}
         env:
