@@ -20,8 +20,8 @@
 ## Projects and Repositories
 | Repository | About | Language | Stars |
 |---|---|---|---|
+| [SNM-Motoverse](https://github.com/HarshAgarwal1703/SNM-Motoverse) | A Riding Gear Website  | JavaScript | 0 |
 | [Leetcode](https://github.com/HarshAgarwal1703/Leetcode) |  | C++ | 0 |
-| [SNM-Motoverse](https://github.com/HarshAgarwal1703/SNM-Motoverse) | A Riding Gear Website  | CSS | 0 |
 | [SIH-2026-CURSOR](https://github.com/HarshAgarwal1703/SIH-2026-CURSOR) |  | Python | 0 |
 
 [See all my repositories](https://github.com/HarshAgarwal1703?tab=repositories)
